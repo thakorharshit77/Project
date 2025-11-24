@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoodCompass</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">🧭 MoodCompass</div>
+    <div class="today" id="todayLabel"></div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="moodInputTitle">
+      <h2 id="moodInputTitle">How are you today?</h2>
+      <div class="mood-grid" role="group" aria-label="Mood options">
+        <button class="mood-btn" data-mood="-2" aria-label="Very sad">😢</button>
+        <button class="mood-btn" data-mood="-1" aria-label="Sad">☹️</button>
+        <button class="mood-btn" data-mood="0" aria-label="Neutral">😐</button>
+        <button class="mood-btn" data-mood="1" aria-label="Happy">🙂</button>
+        <button class="mood-btn" data-mood="2" aria-label="Joyful">😄</button>
+      </div>
+      <div class="note-row">
+        <input id="noteInput" class="note-input" type="text" placeholder="Add a short note (optional)">
+        <button id="saveBtn" class="primary">Save</button>
+      </div>
+      <div id="message" class="message" role="status"></div>
+    </section>
+
+    <section class="card" aria-labelledby="todayMoodTitle">
+      <h2 id="todayMoodTitle">Today</h2>
+      <div class="today-wrap">
+        <div id="todayMood" class="today-mood">–</div>
+        <div id="todayNote" class="today-note"></div>
+      </div>
+      <div id="quote" class="quote"></div>
+      <div class="actions">
+        <a id="playlistBtn" class="secondary" target="_blank" rel="noopener">Open Playlist</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="historyTitle">
+      <div class="section-head">
+        <h2 id="historyTitle">Mood History</h2>
+        <div class="range-switch">
+          <button class="chip" data-range="7">7d</button>
+          <button class="chip active" data-range="30">30d</button>
+          <button class="chip" data-range="90">90d</button>
+        </div>
+      </div>
+      <canvas id="chart" width="900" height="260" aria-label="Mood chart"></canvas>
+      <ul id="historyList" class="history"></ul>
+    </section>
+
+    <section class="card muted" aria-labelledby="toolsTitle">
+      <h2 id="toolsTitle">Tools</h2>
+      <div class="tools">
+        <button id="resetBtn" class="danger">Reset Data</button>
+        <button id="exportBtn" class="secondary">Export JSON</button>
+        <label class="import">
+          <input id="importInput" type="file" accept="application/json">
+          <span class="secondary">Import JSON</span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Be gentle with yourself. One day at a time.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
